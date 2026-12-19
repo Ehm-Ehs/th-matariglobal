@@ -1,5 +1,5 @@
 /**
- * "Companies we've worked with": shown in the Home page slideshow and the About page grid.
+ * "Companies we've worked with": shown in the Home page slideshow.
  * The names below are PLACEHOLDERS from the design. Replace them with real, approved clients.
  * To show a logo instead of the name, put the file in public/images/ and set `logo`, e.g. '/images/logo-acme.png'.
  */

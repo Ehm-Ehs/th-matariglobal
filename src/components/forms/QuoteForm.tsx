@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import {
-  EnquiryTabs, ErrorSummary, Field, FIELDSET_STYLE, Honeypot, LEGEND_STYLE,
+  EnquiryTabs, ErrorSummary, Field, FIELDSET, Honeypot, LEGEND,
   SendError, SuccessPanel, SubmitBar, ConsentBox, RESPONSE_TIME, useEnquiryForm, useToday,
 } from './shared';
 import { QUOTE_INITIAL, validateQuote, type QuoteValues } from '../../lib/enquiry';
@@ -79,16 +79,16 @@ export default function QuoteForm() {
   return (
     <>
       <EnquiryTabs current="contact" />
-      <form noValidate aria-labelledby="contact-form-title" onSubmit={form.onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <h2 id="contact-form-title" className="h3" style={{ fontSize: '24px' }}>Haulage enquiry</h2>
+      <form noValidate aria-labelledby="contact-form-title" onSubmit={form.onSubmit} className="flex flex-col gap-7">
+        <div className="flex flex-col gap-1.5">
+          <h2 id="contact-form-title" className="h3 text-[24px]">Haulage enquiry</h2>
           <p className="hint">Fields marked <span className="req">*</span> are required. Takes about 2 minutes.</p>
         </div>
         <ErrorSummary count={errorCount} />
 
-        <fieldset style={FIELDSET_STYLE}>
-          <legend style={LEGEND_STYLE}>1 · Your details</legend>
-          <div className="g2" style={{ gap: '20px', alignItems: 'start' }}>
+        <fieldset className={`${FIELDSET} gap-4`}>
+          <legend className={LEGEND}>1 · Your details</legend>
+          <div className="g2 gap-x-5 gap-y-6 items-start">
             {text('fullName', 'Full name', { autoComplete: 'name', inputMode: 'text', placeholder: 'e.g. Adaeze Okafor' })}
             {text('company', 'Company name', { autoComplete: 'organization', inputMode: 'text', placeholder: 'e.g. Okafor Foods Ltd' })}
             {text('email', 'Business email', { type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'name@company.com' })}
@@ -96,9 +96,9 @@ export default function QuoteForm() {
           </div>
         </fieldset>
 
-        <fieldset style={FIELDSET_STYLE}>
-          <legend style={LEGEND_STYLE}>2 · Your requirement</legend>
-          <div className="g2" style={{ gap: '20px', alignItems: 'start' }}>
+        <fieldset className={`${FIELDSET} gap-4`}>
+          <legend className={LEGEND}>2 · Your requirement</legend>
+          <div className="g2 gap-x-5 gap-y-6 items-start">
             <Field prefix={P} name="service" label="Service required" required error={errors.service}>
               {(p) => (
                 <select {...p} name="service" value={v.service} onChange={(e) => set('service', e.target.value)}>
@@ -121,7 +121,7 @@ export default function QuoteForm() {
               <textarea {...p} name="cargo" rows={3} placeholder="e.g. 600 cartons of packaged beverages on pallets" value={v.cargo} onChange={(e) => set('cargo', e.target.value)} />
             )}
           </Field>
-          <div className="g2" style={{ gap: '20px', alignItems: 'start' }}>
+          <div className="g2 gap-x-5 gap-y-6 items-start">
             {text('pickup', 'Pickup location', { placeholder: 'e.g. Agbara, Ogun State' })}
             {text('delivery', 'Delivery destination', { placeholder: 'e.g. Kano, Kano State' })}
             {text('weight', 'Estimated weight or quantity', { placeholder: 'e.g. 20 tonnes or 600 cartons' })}

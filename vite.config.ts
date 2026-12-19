@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 /**
  * Dev only: runs api/enquiry.ts for POST /api/enquiry during `npm run dev`, the same way Vercel does in production.
@@ -42,5 +43,5 @@ function devApi(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), devApi()],
+  plugins: [react(), tailwindcss(), devApi()],
 });

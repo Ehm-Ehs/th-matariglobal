@@ -10,6 +10,7 @@ import Industries from './pages/Industries';
 import Contact from './pages/Contact';
 import TravelEnquiry from './pages/TravelEnquiry';
 import Privacy from './pages/Privacy';
+import TransportPartners from './pages/TransportPartners';
 import NotFound from './pages/NotFound';
 import { PATHS, ROUTES, routeForPath, type Route } from './routes';
 import { applySeo } from './seo';
@@ -23,6 +24,7 @@ const PAGES: Record<Route, ComponentType> = {
   contact: Contact,
   'travel-enquiry': TravelEnquiry,
   privacy: Privacy,
+  'transport-partners': TransportPartners,
 };
 
 export default function App() {

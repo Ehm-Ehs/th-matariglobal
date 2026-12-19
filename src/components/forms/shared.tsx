@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import type { EnquiryKind, EnquiryResponse, Errors } from '../../lib/enquiry';
@@ -30,8 +30,10 @@ export function useEnquiryForm<V extends Values>(opts: {
   /** Which email /api/enquiry sends. */
   kind: EnquiryKind;
   validate: (v: V) => Errors;
+  /** Files to upload with the form, by field name. When there are any, the form is sent as multipart/form-data. */
+  files?: Record<string, File[]>;
 }) {
-  const { initial, order, idPrefix, kind, validate } = opts;
+  const { initial, order, idPrefix, kind, validate, files } = opts;
   const [values, setValues] = useState<V>(initial);
   const [tried, setTried] = useState(false);
   const [sending, setSending] = useState(false);
@@ -57,13 +59,24 @@ export function useEnquiryForm<V extends Values>(opts: {
     }
     setSending(true);
     try {
+      const payload = JSON.stringify({ kind, values, website: honeypot });
+      const attached = files ? Object.entries(files).filter(([, list]) => list.length) : [];
+      let body: BodyInit = payload;
+      if (attached.length) {
+        const fd = new FormData();
+        fd.append('payload', payload);
+        for (const [name, list] of attached) for (const f of list) fd.append(name, f, f.name);
+        body = fd;
+      }
+      // FormData sets its own multipart Content-Type (with the boundary); JSON needs it set by hand
       const res = await fetch('/api/enquiry', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, values, website: honeypot }),
+        headers: attached.length ? undefined : { 'Content-Type': 'application/json' },
+        body,
       });
       const data = (await res.json().catch(() => null)) as EnquiryResponse | null;
       if (data?.ok) setSent({ values, ref: data.ref });
+      else if (res.status === 413) setSendError('Your documents are too large to send together.');
       else setSendError(data?.error || 'We could not send your enquiry right now.');
     } catch {
       setSendError('We could not send your enquiry. Please check your internet connection.');
@@ -89,11 +102,10 @@ export function useEnquiryForm<V extends Values>(opts: {
 }
 
 // ---------- presentational pieces ----------
-export const LEGEND_STYLE: CSSProperties = {
-  fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: '13px', letterSpacing: '.12em',
-  textTransform: 'uppercase', color: '#7D5F24', padding: 0, marginBottom: '16px',
-};
-export const FIELDSET_STYLE: CSSProperties = { border: 0, margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '16px' };
+/** Form section heading ("1 · Your details"). */
+export const LEGEND = 'font-heading font-bold text-[13px] tracking-[.12em] uppercase text-gold-ink p-0 mb-4';
+/** Form section wrapper. Add a gap-* class when the default 16px spacing doesn't suit. */
+export const FIELDSET = 'border-0 m-0 p-0 flex flex-col';
 
 export const Req = () => <span className="req" aria-hidden="true">*</span>;
 
@@ -149,13 +161,12 @@ export function ErrorSummary({ count }: { count: number }) {
 /** Shown when the enquiry could not be sent; the form keeps what the visitor typed. */
 export function SendError({ msg }: { msg: string }) {
   if (!msg) return null;
-  const a = { color: 'inherit', fontWeight: 600 } as const;
   return (
     <div className="alert alert-bad" role="alert">
       <strong>{msg}</strong> Please try again, or reach us on{' '}
-      <a style={a} href="https://wa.me/2349030005759" target="_blank" rel="noopener noreferrer">WhatsApp</a>, by phone on{' '}
-      <a style={a} href="tel:+2349030005759">+234 903 000 5759</a> or by email at{' '}
-      <a style={a} href="mailto:info@matariglobal.com">info@matariglobal.com</a>.
+      <a className="text-inherit font-semibold" href="https://wa.me/2349030005759" target="_blank" rel="noopener noreferrer">WhatsApp</a>, by phone on{' '}
+      <a className="text-inherit font-semibold" href="tel:+2349030005759">+234 903 000 5759</a> or by email at{' '}
+      <a className="text-inherit font-semibold" href="mailto:info@matariglobal.com">info@matariglobal.com</a>.
     </div>
   );
 }
@@ -184,7 +195,7 @@ export const RESPONSE_TIME = '[approved response time]';
 /** The "I agree" checkbox, as a card that highlights when ticked or when it has an error. */
 export function ConsentBox({ prefix, checked, onChange, error, children }: { prefix: string; checked: boolean; onChange: (v: boolean) => void; error?: string; children: ReactNode }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div className="flex flex-col gap-2">
       <label className={'consent' + (error ? ' bad' : '')}>
         <input
           id={prefix + 'consent'}
@@ -226,8 +237,11 @@ export function SubmitBar({ sending, label, note }: { sending: boolean; label: s
 
 /** Shown in place of the tabs and form after a successful submit. */
 export function SuccessPanel({
-  name, refCode, heading, steps, note, againLabel, onAgain,
+  name, refCode, heading, steps, note, againLabel, onAgain, eyebrow = 'Enquiry sent', status,
 }: {
+  eyebrow?: string;
+  /** Shown beside the reference, e.g. "Pending review". */
+  status?: string;
   name: string;
   refCode: string;
   heading: string;
@@ -262,17 +276,18 @@ export function SuccessPanel({
             <path className="success-tick" d="M5 12.5l4.5 4.5L19 7.5"></path>
           </svg>
         </span>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <span className="eyebrow">Enquiry sent</span>
+        <div className="flex flex-col gap-1.5">
+          <span className="eyebrow">{eyebrow}</span>
           <h2 className="success-title">Thank you, {firstName(name)}.</h2>
           <p className="muted">{heading}</p>
         </div>
       </div>
 
       <div className="ticket">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 }}>
+        <div className="flex flex-col gap-0.5 min-w-[0]">
           <span className="ticket-label">Your reference</span>
           <span className="ticket-code">{refCode}</span>
+          {status ? <span className="ticket-status">Status: <strong>{status}</strong></span> : null}
         </div>
         <button type="button" className="ticket-copy" onClick={copy} aria-label={copied ? 'Reference copied' : 'Copy reference ' + refCode}>
           {copied ? (
@@ -284,7 +299,7 @@ export function SuccessPanel({
         </button>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div className="flex flex-col gap-3.5">
         <span className="success-sub">What happens next</span>
         <ol className="next-steps">
           {steps.map(([title, text], i) => (
@@ -307,7 +322,7 @@ export function SuccessPanel({
       </div>
       <p className="hint">
         Need it sooner?{' '}
-        <a href="https://wa.me/2349030005759" target="_blank" rel="noopener noreferrer" style={{ color: '#10243D', fontWeight: 600 }}>
+        <a href="https://wa.me/2349030005759" target="_blank" rel="noopener noreferrer" className="text-navy font-semibold">
           Message us on WhatsApp
         </a>{' '}
         and quote your reference.

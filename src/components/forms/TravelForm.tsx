@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import {
-  EnquiryTabs, ErrorSummary, Field, FIELDSET_STYLE, Honeypot, LEGEND_STYLE,
+  EnquiryTabs, ErrorSummary, Field, FIELDSET, Honeypot, LEGEND,
   SendError, Req, SuccessPanel, SubmitBar, ConsentBox, RESPONSE_TIME, useEnquiryForm, useToday,
 } from './shared';
 import { TRAVEL_INITIAL, validateTravel } from '../../lib/enquiry';
@@ -37,7 +37,7 @@ export default function TravelForm() {
           ['We confirm with you', `By phone or email within ${RESPONSE_TIME}. Nothing is booked until you agree.`],
         ]}
         note={
-          <div className="alert" style={{ background: '#F3ECDD', color: '#4A3A16', border: '1px solid #E2D3B0' }}>
+          <div className="alert bg-sand text-sand-ink border border-sand-line">
             <strong>Please note:</strong> this is not a booking confirmation. Flights and rooms are only reserved once our team confirms availability and details with you.
           </div>
         }
@@ -51,22 +51,22 @@ export default function TravelForm() {
   return (
     <>
       <EnquiryTabs current="travel-enquiry" />
-      <form noValidate aria-labelledby="travelenquiry-form-title" onSubmit={form.onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <h2 id="travelenquiry-form-title" className="h3" style={{ fontSize: '24px' }}>Travel booking enquiry</h2>
+      <form noValidate aria-labelledby="travelenquiry-form-title" onSubmit={form.onSubmit} className="flex flex-col gap-7">
+        <div className="flex flex-col gap-1.5">
+          <h2 id="travelenquiry-form-title" className="h3 text-[24px]">Travel booking enquiry</h2>
           <p className="hint">Fields marked <span className="req">*</span> are required.</p>
         </div>
-        <div className="alert" style={{ background: '#F3ECDD', color: '#4A3A16', border: '1px solid #E2D3B0', fontSize: '14.5px' }}>
+        <div className="alert bg-sand text-sand-ink border border-sand-line text-[14.5px]">
           <strong>Please note:</strong> submitting this form sends an enquiry only. It does not confirm a booking. Our team will contact you to confirm availability and details before anything is booked.
         </div>
         <ErrorSummary count={errorCount} />
 
-        <fieldset style={FIELDSET_STYLE}>
-          <legend style={LEGEND_STYLE}>1 · Your details</legend>
+        <fieldset className={`${FIELDSET} gap-4`}>
+          <legend className={LEGEND}>1 · Your details</legend>
           <Field prefix={P} name="fullName" label="Full name" required error={errors.fullName}>
             {(p) => <input {...p} name="fullName" type="text" autoComplete="name" placeholder="e.g. Adaeze Okafor" value={v.fullName} onChange={(e) => set('fullName', e.target.value)} />}
           </Field>
-          <div className="g2" style={{ gap: '20px', alignItems: 'start' }}>
+          <div className="g2 gap-x-5 gap-y-6 items-start">
             <Field prefix={P} name="email" label="Email address" required error={errors.email}>
               {(p) => <input {...p} name="email" type="email" autoComplete="email" inputMode="email" placeholder="name@email.com" value={v.email} onChange={(e) => set('email', e.target.value)} />}
             </Field>
@@ -76,10 +76,10 @@ export default function TravelForm() {
           </div>
         </fieldset>
 
-        <fieldset style={FIELDSET_STYLE}>
-          <legend style={LEGEND_STYLE}>2 · Your trip</legend>
-          <div role="radiogroup" aria-labelledby="travelenquiry-bt-label" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <span id="travelenquiry-bt-label" style={{ fontSize: '14px', fontWeight: 600 }}>Booking type <Req /></span>
+        <fieldset className={`${FIELDSET} gap-4`}>
+          <legend className={LEGEND}>2 · Your trip</legend>
+          <div role="radiogroup" aria-labelledby="travelenquiry-bt-label" className="flex flex-col gap-2">
+            <span id="travelenquiry-bt-label" className="text-[14px] font-semibold">Booking type <Req /></span>
             <div className="choice">
               {BOOKING_TYPES.map((b) => (
                 <label key={b.value} className={'tb-opt' + (v.bookingType === b.value ? ' sel' : '')}>
@@ -88,16 +88,15 @@ export default function TravelForm() {
                     name="bookingType"
                     value={b.value}
                     checked={v.bookingType === b.value}
-                    onChange={() => set('bookingType', b.value)}
-                    style={{ width: '20px', height: '20px', margin: 0, accentColor: '#10243D' }}
+                    onChange={() => set('bookingType', b.value)} className="w-[20px] h-[20px] m-0 accent-navy"
                   />
-                  <span><strong style={{ display: 'block' }}>{b.title}</strong><span className="hint">{b.hint}</span></span>
+                  <span><strong className="block">{b.title}</strong><span className="hint">{b.hint}</span></span>
                 </label>
               ))}
             </div>
           </div>
 
-          <div className="g2" style={{ gap: '20px', alignItems: 'start' }}>
+          <div className="g2 gap-x-5 gap-y-6 items-start">
             {flight && (
               <Field prefix={P} name="origin" label="Departing from" required error={errors.origin}>
                 {(p) => <input {...p} name="origin" type="text" placeholder="e.g. Lagos" value={v.origin} onChange={(e) => set('origin', e.target.value)} />}

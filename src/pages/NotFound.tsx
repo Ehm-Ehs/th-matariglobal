@@ -2,12 +2,12 @@ import { Link } from 'react-router';
 
 export default function NotFound() {
   return (
-    <section className="page-hero" aria-labelledby="nf-title" style={{ padding: '120px 0' }}>
-      <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }}>
-        <span className="eyebrow" style={{ color: '#C9A45C' }}>Page not found</span>
-        <h1 id="nf-title" className="h1" style={{ color: '#FFFFFF' }}>We couldn't find that page.</h1>
-        <p className="lead" style={{ color: '#C5CEDA', maxWidth: '640px' }}>The link may be out of date, or the page hasn't been published yet.</p>
-        <div className="btn-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+    <section className="page-hero py-30 px-0" aria-labelledby="nf-title">
+      <div className="wrap flex flex-col gap-5 items-start">
+        <span className="eyebrow text-gold">Page not found</span>
+        <h1 id="nf-title" className="h1 text-white">We couldn't find that page.</h1>
+        <p className="lead text-mist max-w-[640px]">The link may be out of date, or the page hasn't been published yet.</p>
+        <div className="btn-row flex flex-wrap gap-3">
           <Link className="btn btn-gold" to="/">Back to home</Link>
           <Link className="btn btn-ghost" to="/contact">Contact us</Link>
         </div>

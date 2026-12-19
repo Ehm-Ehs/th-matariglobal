@@ -30,27 +30,26 @@ export default function Header({ route }: { route?: Route }) {
   }, [open]);
 
   return (
-    <header className={'hdr' + (open ? ' open' : '')} style={{ fontFamily: 'Inter, sans-serif' }}>
+    <header className={'hdr' + (open ? ' open' : '') + ' font-sans'}>
       <div className="wrap">
         <div className="hdr-in">
-          <Link className="logo" style={{ flex: 'none', whiteSpace: 'nowrap' }} to="/" aria-label="T.H. Matari Global Concept Limited, home">
+          <Link className="logo flex-none whitespace-nowrap" to="/" aria-label="T.H. Matari Global Concept Limited, home">
             <b>T.H. MATARI</b>
             <span>Global Concept Limited</span>
           </Link>
           <nav className="nav" aria-label="Main">
-            {NAV_ITEMS.map(({ route: r, label }) => (
+            {NAV_ITEMS.filter((i) => !i.mobileOnly).map(({ route: r, label }) => (
               <Link
                 key={r}
                 to={PATHS[r]}
-                className={r === active ? 'is-active' : ''}
+                className={r === active ? 'is-active' : '' + ' whitespace-nowrap'}
                 aria-current={r === active ? 'page' : undefined}
-                style={{ whiteSpace: 'nowrap' }}
               >
                 {label}
               </Link>
             ))}
           </nav>
-          <Link className="btn btn-gold hdr-cta" to="/contact" style={{ whiteSpace: 'nowrap', flex: 'none' }}>
+          <Link className="btn btn-gold hdr-cta whitespace-nowrap flex-none" to="/contact">
             Request a Quote
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"></path>
@@ -86,7 +85,7 @@ export default function Header({ route }: { route?: Route }) {
               <Chevron />
             </Link>
           ))}
-          <div style={{ display: 'grid', gap: '12px', marginTop: '20px' }}>
+          <div className="grid gap-3 mt-5">
             <Link className="btn btn-gold" to="/contact">Request a Quote</Link>
             <a className="btn btn-ghost" href="tel:+2349030005759">Call us</a>
           </div>

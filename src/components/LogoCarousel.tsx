@@ -1,11 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CLIENTS } from '../data/clients';
 
-const SLIDE: CSSProperties = {
-  flex: '0 0 max(150px, calc((100% - 48px) / 4))', scrollSnapAlign: 'start', height: '120px', border: '1px solid #E3E1DA',
-  borderRadius: '10px', background: '#FFFFFF', display: 'flex', flexDirection: 'column', alignItems: 'center',
-  justifyContent: 'center', gap: '4px', padding: '12px', textAlign: 'center',
-};
 
 /** "Companies we've worked with" slideshow: advances every 3 s, pauses on hover/focus, can be swiped, and stays still for reduced-motion users. */
 export default function LogoCarousel() {
@@ -40,15 +35,15 @@ export default function LogoCarousel() {
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
     >
-      <ul ref={track} className="logo-track" style={{ listStyle: 'none', margin: '0', padding: '2px', display: 'flex', gap: '16px', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollBehavior: 'smooth', scrollbarWidth: 'none' }}>
+      <ul ref={track} className="logo-track list-none m-0 p-0.5 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none]">
         {CLIENTS.map((c) => (
-          <li key={c.name} aria-roledescription="slide" style={SLIDE}>
+          <li key={c.name} aria-roledescription="slide" className="flex-[0_0_max(150px,calc((100%_-_48px)_/_4))] snap-start h-[120px] border border-line rounded-[10px] bg-white flex flex-col items-center justify-center gap-1 p-3 text-center">
             {c.logo ? (
-              <img loading="lazy" decoding="async" src={c.logo} alt={`${c.name} logo`} style={{ display: 'block', maxWidth: '100%', maxHeight: '72px', objectFit: 'contain' }} />
+              <img loading="lazy" decoding="async" src={c.logo} alt={`${c.name} logo`} className="block max-w-full max-h-[72px] object-contain" />
             ) : (
               <>
-                <span style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: '700', fontSize: '16px', color: '#5A6575' }}>{c.name}</span>
-                <span style={{ fontSize: '11px', color: '#5A6575' }}>Approved logo</span>
+                <span className="font-heading font-bold text-[16px] text-ink-faint">{c.name}</span>
+                <span className="text-[11px] text-ink-faint">Approved logo</span>
               </>
             )}
           </li>

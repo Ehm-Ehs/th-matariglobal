@@ -12,19 +12,19 @@ npm run preview   # serve the production build
 ## Structure
 
 - `src/main.tsx`: entry point. Wraps the app in React Router's `BrowserRouter`.
-- `src/App.tsx`: layout and routes (`/`, `/about`, `/services`, `/how-we-work`, `/industries`, `/contact`, `/travel-enquiry`, `/privacy`). On each navigation it sets the page title, scrolls to a `#section` if the URL has one, and moves focus to the new page heading. Unknown paths show `src/pages/NotFound.tsx`.
+- `src/App.tsx`: layout and routes (`/`, `/about`, `/services`, `/how-we-work`, `/industries`, `/contact`, `/travel-enquiry`, `/privacy`, `/transport-partners`). On each navigation it sets the page title, scrolls to a `#section` if the URL has one, and moves focus to the new page heading. Unknown paths show `src/pages/NotFound.tsx`.
 - `src/routes.ts`: paths, page titles and navigation items.
 - `src/pages/*`: one component per page.
 - `src/components/Header.tsx`: navigation with the mobile menu (Escape closes it).
 - `src/components/Footer.tsx`: footer and the floating WhatsApp button.
 - `src/components/LogoCarousel.tsx`: the "Companies we've worked with" slideshow on the home page (auto-advances, pauses on hover/focus, has a pause button, starts paused for reduced-motion users).
 - `src/data/clients.ts`: the client list used by both the home slideshow and the About page grid. Edit it in one place.
-- `src/components/forms/`: haulage quote form, travel enquiry form and shared form parts (error summary, success panel, honeypot).
+- `src/components/forms/`: haulage quote form, travel enquiry form, truck registration form (`PartnerForm.tsx`) and shared form parts (error summary, success panel, honeypot).
 - `src/lib/enquiry.ts`: form fields and validation rules, shared by the forms and the email function.
 - `api/enquiry.ts`: Vercel Function that emails each enquiry to info@matariglobal.com (see **Enquiry emails** below).
 - `public/images/`: photos (WebP) and partner logos (PNG), served as-is at `/images/<name>`.
 - `public/favicon.svg`: the "TH" browser-tab icon.
-- `src/styles.css`: the original design-system CSS.
+- `src/styles.css`: Tailwind CSS v4 setup. Brand colours and fonts are in `@theme` (use them as `bg-navy`, `text-gold-ink`, `border-line`, `font-heading`, etc.). Shared pieces used across pages (`.btn`, `.card`, `.eyebrow`, header, footer, form controls) are in `@layer components`. Everything else is styled with Tailwind classes in the components.
 
 ## Hosting (Vercel)
 
@@ -50,7 +50,7 @@ Import the project in Vercel (framework preset: Vite; build command `npm run bui
 
 ## Enquiry emails
 
-Both forms post to `/api/enquiry`. The function checks the enquiry again on the server, drops bot submissions (the hidden "website" field), and emails it to **info@matariglobal.com** through [Resend](https://resend.com). The email comes **from** `enquiries@matariglobal.com` with the customer as **Reply-To**, so pressing Reply answers the customer.
+All three forms (haulage quote, travel enquiry, truck registration) post to `/api/enquiry`. The function checks the enquiry again on the server, drops bot submissions (the hidden "website" field), and emails it to **info@matariglobal.com** through [Resend](https://resend.com). The email comes **from** `enquiries@matariglobal.com` with the customer as **Reply-To**, so pressing Reply answers the customer.
 
 **Setup, once:**
 
@@ -62,6 +62,8 @@ Both forms post to `/api/enquiry`. The function checks the enquiry again on the 
 3. Wait until Resend shows the domain as **Verified** (usually minutes, can take a few hours).
 4. Create an API key in Resend (sending access only) and add it in Vercel > Project > Settings > Environment Variables as `RESEND_API_KEY`. Redeploy.
 5. Send a test enquiry from the live site. If it lands in spam the first time, mark it **Not spam** and add `enquiries@matariglobal.com` to the inbox's contacts.
+
+**Truck registration documents** are attached to the registration email. Photos are shrunk in the visitor's browser first; all documents together must stay under 4 MB (Vercel's upload limit is 4.5 MB per request), so applicants with larger files are told to send them on WhatsApp with their reference. The email has no Reply-To when the applicant leaves their email blank; call them instead.
 
 Optional variables: `ENQUIRY_TO` (another inbox) and `ENQUIRY_FROM` (another sender; must be on the verified domain).
 

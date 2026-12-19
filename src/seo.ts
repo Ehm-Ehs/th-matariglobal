@@ -85,6 +85,14 @@ export const SEO: Record<Route, PageSeo> = {
     changefreq: 'yearly',
     crumb: 'Privacy Policy',
   },
+  'transport-partners': {
+    title: 'Register Your Truck: Become a Transport Partner | T.H. Matari',
+    description:
+      'Truck owners and fleet managers in Nigeria: register your trucks free with T.H. Matari to be considered for haulage jobs that match your truck type, capacity and route.',
+    priority: 0.7,
+    changefreq: 'monthly',
+    crumb: 'Transport Partners',
+  },
 };
 
 export const NOT_FOUND_SEO = {
