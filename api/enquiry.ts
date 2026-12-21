@@ -15,7 +15,7 @@ import {
   DOC_MAX_FILES, DOC_MAX_TOTAL, DOC_TYPES, docExt, PARTNER_DOCS, PARTNER_INITIAL, partnerSections, QUOTE_INITIAL, QUOTE_LABELS,
   RELATIONS, TRAVEL_INITIAL, travelLabels, validatePartner, validateQuote, validateTravel,
   type EnquiryResponse, type PartnerValues, type QuoteValues, type TravelValues,
-} from '../src/lib/enquiry';
+} from '../src/lib/enquiry.js';
 
 const TO = process.env.ENQUIRY_TO || 'info@matariglobal.com';
 const FROM = process.env.ENQUIRY_FROM || 'T.H. Matari Website <enquiries@matariglobal.com>';
