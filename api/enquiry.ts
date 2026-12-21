@@ -6,7 +6,7 @@
  * Environment variables (set them in Vercel > Project > Settings > Environment Variables):
  *   RESEND_API_KEY  required in production. From resend.com, after verifying matariglobal.com there.
  *   ENQUIRY_TO      optional, default info@matariglobal.com
- *   ENQUIRY_FROM    optional, default "T.H. Matari Website <enquiries@matariglobal.com>".
+ *   ENQUIRY_FROM    optional, default "T.H. Matari Website <enquiry@matariglobal.com>".
  *                   Must be an address on the domain verified in Resend, or the email is rejected.
  *
  * Without RESEND_API_KEY outside Vercel (npm run dev), the email is printed to the terminal instead of sent.
@@ -18,7 +18,7 @@ import {
 } from '../src/lib/enquiry.js';
 
 const TO = process.env.ENQUIRY_TO || 'info@matariglobal.com';
-const FROM = process.env.ENQUIRY_FROM || 'T.H. Matari Website <enquiries@matariglobal.com>';
+const FROM = process.env.ENQUIRY_FROM || 'T.H. Matari Website <enquiry@matariglobal.com>';
 const MAX_FIELD = 3000;
 
 const json = (body: EnquiryResponse, status = 200) =>

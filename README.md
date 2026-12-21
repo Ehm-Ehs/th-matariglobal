@@ -50,7 +50,7 @@ Import the project in Vercel (framework preset: Vite; build command `npm run bui
 
 ## Enquiry emails
 
-All three forms (haulage quote, travel enquiry, truck registration) post to `/api/enquiry`. The function checks the enquiry again on the server, drops bot submissions (the hidden "website" field), and emails it to **info@matariglobal.com** through [Resend](https://resend.com). The email comes **from** `enquiries@matariglobal.com` with the customer as **Reply-To**, so pressing Reply answers the customer.
+All three forms (haulage quote, travel enquiry, truck registration) post to `/api/enquiry`. The function checks the enquiry again on the server, drops bot submissions (the hidden "website" field), and emails it to **info@matariglobal.com** through [Resend](https://resend.com). The email comes **from** `enquiry@matariglobal.com` with the customer as **Reply-To**, so pressing Reply answers the customer.
 
 **Setup, once:**
 
@@ -61,7 +61,7 @@ All three forms (haulage quote, travel enquiry, truck registration) post to `/ap
    - **DMARC**: if the domain has no `_dmarc` TXT record yet, add one: name `_dmarc`, value `v=DMARC1; p=none; rua=mailto:info@matariglobal.com`.
 3. Wait until Resend shows the domain as **Verified** (usually minutes, can take a few hours).
 4. Create an API key in Resend (sending access only) and add it in Vercel > Project > Settings > Environment Variables as `RESEND_API_KEY`. Redeploy.
-5. Send a test enquiry from the live site. If it lands in spam the first time, mark it **Not spam** and add `enquiries@matariglobal.com` to the inbox's contacts.
+5. Send a test enquiry from the live site. If it lands in spam the first time, mark it **Not spam** and add `enquiry@matariglobal.com` to the inbox's contacts.
 
 **Truck registration documents** are attached to the registration email. Photos are shrunk in the visitor's browser first; all documents together must stay under 4 MB (Vercel's upload limit is 4.5 MB per request), so applicants with larger files are told to send them on WhatsApp with their reference. The email has no Reply-To when the applicant leaves their email blank; call them instead.
 
