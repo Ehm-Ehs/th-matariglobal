@@ -11,7 +11,6 @@ export default function Privacy() {
             <span className="eyebrow text-gold">Legal</span>
             <h1 id="privacy-pg-title" className="h1 text-white text-[52px]">Privacy Policy</h1>
             <p className="lead text-mist max-w-[660px]">How T.H. Matari Global Concept Limited collects, uses and protects your personal information.</p>
-            <p className="text-[14px] text-[#AEB9C8]">Effective date: Lorem ipsum 2026</p>
           </div>
         </section>
         <section className="sec">
@@ -35,7 +34,7 @@ export default function Privacy() {
       <h3 className="font-heading text-[16px] mt-1.5 mr-0 mb-0 ml-0">Logistics and Transportation Information</h3>
       <ul className="muted m-0 pl-5.5 grid gap-1.5"><li>Pickup and delivery addresses.</li><li>Cargo descriptions and transportation requirements.</li><li>Preferred delivery dates.</li><li>Truck capacity requirements.</li><li>Recipient and delivery contact information.</li></ul>
       <h3 className="font-heading text-[16px] mt-1.5 mr-0 mb-0 ml-0">Travel and Reservation Information</h3>
-      <ul className="muted m-0 pl-5.5 grid gap-1.5"><li>Passenger names and contact details.</li><li>Travel dates and destinations.</li><li>Booking preferences.</li><li>Information required by airlines, hotels and other travel service providers.</li></ul>
+      <ul className="muted m-0 pl-5.5 grid gap-1.5"><li>Passenger names and contact details.</li><li>Travel dates and destinations.</li><li>Booking preferences.</li><li>Information required by airlines and other travel service providers.</li></ul>
       <h3 className="font-heading text-[16px] mt-1.5 mr-0 mb-0 ml-0">Technical Information</h3>
       <p className="muted">When you visit our website, certain technical information may be collected, including your IP address, browser type, device information, website usage data and cookie preferences.</p>
       <p className="muted">We only seek information relevant to the service or purpose for which it is collected.</p>
@@ -43,7 +42,7 @@ export default function Privacy() {
     <section id="privacy-use" className="scroll-mt-24 flex flex-col gap-3.5 pb-8 border-b border-b-line">
       <h2 className="h3 text-[22px]">3. How We Use Your Information</h2>
       <p className="muted">Matari may use collected information to:</p>
-      <ul className="muted m-0 pl-5.5 grid gap-1.5"><li>Respond to enquiries and customer requests.</li><li>Prepare quotations and service proposals.</li><li>Arrange haulage and transportation services.</li><li>Coordinate cargo collection and delivery.</li><li>Process travel and accommodation requests.</li><li>Communicate booking confirmations and service updates.</li><li>Manage customer relationships.</li><li>Process payments and maintain business records.</li><li>Improve our website and customer experience.</li><li>Meet applicable legal, regulatory and contractual obligations.</li></ul>
+      <ul className="muted m-0 pl-5.5 grid gap-1.5"><li>Respond to enquiries and customer requests.</li><li>Prepare quotations and service proposals.</li><li>Arrange haulage and transportation services.</li><li>Coordinate cargo collection and delivery.</li><li>Process flight booking requests.</li><li>Communicate booking confirmations and service updates.</li><li>Manage customer relationships.</li><li>Process payments and maintain business records.</li><li>Improve our website and customer experience.</li><li>Meet applicable legal, regulatory and contractual obligations.</li></ul>
       <p className="muted">We will not use personal information for purposes unrelated to its original collection without an appropriate lawful basis.</p>
     </section>
     <section id="privacy-legal" className="scroll-mt-24 flex flex-col gap-3.5 pb-8 border-b border-b-line">
@@ -58,7 +57,7 @@ export default function Privacy() {
       <p className="muted">Matari does not sell customers' personal information.</p>
       <p className="muted">However, we may share relevant information with trusted third parties where necessary to provide our services or fulfil legal obligations.</p>
       <p className="muted">These may include:</p>
-      <ul className="muted m-0 pl-5.5 grid gap-1.5"><li>Truck owners and transportation partners.</li><li>Airlines and travel booking partners.</li><li>Hotels and accommodation providers.</li><li>Airport transfer and vehicle service providers.</li><li>Payment service providers and financial institutions.</li><li>Website hosting, technology and IT service providers.</li><li>Government agencies and regulatory authorities where legally required.</li></ul>
+      <ul className="muted m-0 pl-5.5 grid gap-1.5"><li>Truck owners and transportation partners.</li><li>Airlines and travel booking partners.</li><li>Airport transfer and vehicle service providers.</li><li>Payment service providers and financial institutions.</li><li>Website hosting, technology and IT service providers.</li><li>Government agencies and regulatory authorities where legally required.</li></ul>
       <p className="muted">We expect relevant service providers to handle personal information responsibly and in accordance with applicable data protection requirements.</p>
     </section>
     <section id="privacy-security" className="scroll-mt-24 flex flex-col gap-3.5 pb-8 border-b border-b-line">

@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import {
   EnquiryTabs, ErrorSummary, Field, FIELDSET, Honeypot, LEGEND,
-  SendError, SuccessPanel, SubmitBar, ConsentBox, RESPONSE_TIME, useEnquiryForm, useToday,
+  SendError, SuccessPanel, SubmitBar, ConsentBox, useEnquiryForm, useToday,
 } from './shared';
 import { QUOTE_INITIAL, validateQuote, type QuoteValues } from '../../lib/enquiry';
 
@@ -49,7 +49,7 @@ export default function QuoteForm() {
         steps={[
           ['Enquiry received', 'Your details are with our team now.'],
           ['We review your requirement', 'We check the cargo, route and a suitable truck through our transport partners.'],
-          ['We contact you', `By phone or email within ${RESPONSE_TIME}, with a quote and next steps.`],
+          ['We contact you', 'With a quote and next steps.'],
         ]}
         againLabel="Submit another enquiry"
         onAgain={form.reset}

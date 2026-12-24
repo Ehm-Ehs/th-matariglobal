@@ -1,17 +1,12 @@
 import { Link } from 'react-router';
 import {
   EnquiryTabs, ErrorSummary, Field, FIELDSET, Honeypot, LEGEND,
-  SendError, Req, SuccessPanel, SubmitBar, ConsentBox, RESPONSE_TIME, useEnquiryForm, useToday,
+  SendError, SuccessPanel, SubmitBar, ConsentBox, useEnquiryForm, useToday,
 } from './shared';
 import { TRAVEL_INITIAL, validateTravel } from '../../lib/enquiry';
 
 const P = 'travelenquiry-';
 
-
-const BOOKING_TYPES = [
-  { value: 'flight', title: 'Flight', hint: 'Domestic or international' },
-  { value: 'hotel', title: 'Hotel', hint: 'Rooms and accommodation' },
-];
 
 export default function TravelForm() {
   const form = useEnquiryForm({
@@ -23,7 +18,6 @@ export default function TravelForm() {
   });
   const { values: v, set, errors, errorCount, sending, sent, sendError } = form;
   const minDate = useToday();
-  const flight = v.bookingType === 'flight';
 
   if (sent) {
     return (
@@ -34,11 +28,11 @@ export default function TravelForm() {
         steps={[
           ['Enquiry received', 'Your details are with our team now.'],
           ['We check availability', 'We look at options and prices for your dates.'],
-          ['We confirm with you', `By phone or email within ${RESPONSE_TIME}. Nothing is booked until you agree.`],
+          ['We confirm with you', 'Nothing is booked until you agree.'],
         ]}
         note={
           <div className="alert bg-sand text-sand-ink border border-sand-line">
-            <strong>Please note:</strong> this is not a booking confirmation. Flights and rooms are only reserved once our team confirms availability and details with you.
+            <strong>Please note:</strong> this is not a booking confirmation. Flights are only reserved once our team confirms availability and details with you.
           </div>
         }
         againLabel="Send another enquiry"
@@ -78,49 +72,28 @@ export default function TravelForm() {
 
         <fieldset className={`${FIELDSET} gap-4`}>
           <legend className={LEGEND}>2 · Your trip</legend>
-          <div role="radiogroup" aria-labelledby="travelenquiry-bt-label" className="flex flex-col gap-2">
-            <span id="travelenquiry-bt-label" className="text-[14px] font-semibold">Booking type <Req /></span>
-            <div className="choice">
-              {BOOKING_TYPES.map((b) => (
-                <label key={b.value} className={'tb-opt' + (v.bookingType === b.value ? ' sel' : '')}>
-                  <input
-                    type="radio"
-                    name="bookingType"
-                    value={b.value}
-                    checked={v.bookingType === b.value}
-                    onChange={() => set('bookingType', b.value)} className="w-[20px] h-[20px] m-0 accent-navy"
-                  />
-                  <span><strong className="block">{b.title}</strong><span className="hint">{b.hint}</span></span>
-                </label>
-              ))}
-            </div>
-          </div>
-
           <div className="g2 gap-x-5 gap-y-6 items-start">
-            {flight && (
-              <Field prefix={P} name="origin" label="Departing from" required error={errors.origin}>
-                {(p) => <input {...p} name="origin" type="text" placeholder="e.g. Lagos" value={v.origin} onChange={(e) => set('origin', e.target.value)} />}
-              </Field>
-            )}
+            <Field prefix={P} name="origin" label="Departing from" required error={errors.origin}>
+              {(p) => <input {...p} name="origin" type="text" placeholder="e.g. Lagos" value={v.origin} onChange={(e) => set('origin', e.target.value)} />}
+            </Field>
             <Field prefix={P} name="destination" label="Destination" required error={errors.destination}>
               {(p) => (
-                <input {...p} name="destination" type="text" placeholder={flight ? 'e.g. Abuja or London' : 'e.g. Victoria Island, Lagos'} value={v.destination} onChange={(e) => set('destination', e.target.value)} />
+                <input {...p} name="destination" type="text" placeholder="e.g. Abuja or London" value={v.destination} onChange={(e) => set('destination', e.target.value)} />
               )}
             </Field>
-            <Field prefix={P} name="date1" label={flight ? 'Departure date' : 'Check-in date'} required error={errors.date1}>
+            <Field prefix={P} name="date1" label="Departure date" required error={errors.date1}>
               {(p) => <input {...p} name="date1" type="date" min={minDate} value={v.date1} onChange={(e) => set('date1', e.target.value)} />}
             </Field>
             <Field
               prefix={P}
               name="date2"
-              label={flight ? 'Return date' : 'Check-out date'}
-              required={!flight}
+              label="Return date"
               error={errors.date2}
-              hint={flight ? 'Leave blank for a one-way trip.' : undefined}
+              hint="Leave blank for a one-way trip."
             >
               {(p) => <input {...p} name="date2" type="date" min={v.date1 || minDate} value={v.date2} onChange={(e) => set('date2', e.target.value)} />}
             </Field>
-            <Field prefix={P} name="count" label={flight ? 'Number of travellers' : 'Number of rooms'} required error={errors.count}>
+            <Field prefix={P} name="count" label="Number of travellers" required error={errors.count}>
               {(p) => <input {...p} name="count" type="number" min={1} max={99} inputMode="numeric" value={v.count} onChange={(e) => set('count', e.target.value)} />}
             </Field>
           </div>
@@ -131,7 +104,7 @@ export default function TravelForm() {
                 className={className}
                 name="notes"
                 rows={3}
-                placeholder={flight ? 'Preferred airline or times, cabin class, baggage, flexible dates…' : 'Number of guests, budget range, preferred area or hotel, special requests…'}
+                placeholder="Preferred airline or times, cabin class, baggage, flexible dates…"
                 value={v.notes}
                 onChange={(e) => set('notes', e.target.value)}
               />

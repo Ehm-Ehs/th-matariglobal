@@ -389,14 +389,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="sec bg-white border-b border-b-line" aria-labelledby="home-worked-title">
+        <section className="sec bg-white border-b border-b-line" aria-labelledby="home-partners-title">
           <div className="wrap flex flex-col gap-9">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div className="flex flex-col gap-3.5">
-                <span className="eyebrow">Our experience</span>
-                <h2 id="home-worked-title" className="h2">Companies We've Worked With</h2>
+                <span className="eyebrow">Business relationships</span>
+                <h2 id="home-partners-title" className="h2">Our Partners</h2>
               </div>
-              <Link className="link" to="/about#about-partners">See our partners →</Link>
+              <Link className="link" to="/about#about-partners">About Matari →</Link>
             </div>
             <LogoCarousel />
           </div>

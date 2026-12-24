@@ -49,9 +49,9 @@ export const QUOTE_LABELS: [keyof QuoteValues, string][] = [
   ['delivery', 'Delivery destination'], ['weight', 'Weight / quantity'], ['date', 'Pickup date'], ['notes', 'Notes'],
 ];
 
-// ---------- travel enquiry ----------
+// ---------- travel (flight) enquiry ----------
 export const TRAVEL_INITIAL = {
-  bookingType: 'flight', fullName: '', email: '', phone: '', origin: '', destination: '',
+  fullName: '', email: '', phone: '', origin: '', destination: '',
   date1: '', date2: '', count: '1', notes: '', consent: false,
 };
 export type TravelValues = typeof TRAVEL_INITIAL;
@@ -59,35 +59,27 @@ export type TravelValues = typeof TRAVEL_INITIAL;
 export function validateTravel(f: TravelValues): Errors {
   const e: Errors = {};
   const t = (k: keyof TravelValues) => String(f[k] || '').trim();
-  const flight = f.bookingType === 'flight';
   if (t('fullName').length < 2) e.fullName = 'Enter your full name.';
   if (!t('email')) e.email = 'Enter your email address.';
   else if (!EMAIL.test(t('email'))) e.email = 'Enter a valid email, e.g. name@email.com.';
   const pe = phoneErr(t('phone'));
   if (pe) e.phone = pe;
-  if (flight && !t('origin')) e.origin = 'Enter where you are flying from.';
-  if (!t('destination')) e.destination = flight ? 'Enter your destination.' : 'Enter the city or hotel location.';
-  if (!t('date1')) e.date1 = flight ? 'Choose a departure date.' : 'Choose a check-in date.';
+  if (!t('origin')) e.origin = 'Enter where you are flying from.';
+  if (!t('destination')) e.destination = 'Enter your destination.';
+  if (!t('date1')) e.date1 = 'Choose a departure date.';
   else if (t('date1') < today()) e.date1 = 'This date cannot be in the past.';
-  if (!flight && !t('date2')) e.date2 = 'Choose a check-out date.';
-  else if (t('date2') && t('date1') && t('date2') <= t('date1')) e.date2 = flight ? 'Return date must be after departure.' : 'Check-out must be after check-in.';
+  if (t('date2') && t('date1') && t('date2') <= t('date1')) e.date2 = 'Return date must be after departure.';
   const n = parseInt(t('count'), 10);
-  if (!n || n < 1) e.count = flight ? 'Enter at least 1 traveller.' : 'Enter at least 1 room.';
+  if (!n || n < 1) e.count = 'Enter at least 1 traveller.';
   if (!f.consent) e.consent = 'Please confirm so we can follow up with you.';
   return e;
 }
 
-export function travelLabels(f: TravelValues): [keyof TravelValues, string][] {
-  const flight = f.bookingType === 'flight';
-  return [
-    ['bookingType', 'Booking type'], ['fullName', 'Full name'], ['email', 'Email'], ['phone', 'Phone'],
-    ...(flight ? ([['origin', 'Flying from']] as [keyof TravelValues, string][]) : []),
-    ['destination', flight ? 'Destination' : 'City / hotel location'],
-    ['date1', flight ? 'Departure date' : 'Check-in date'],
-    ['date2', flight ? 'Return date' : 'Check-out date'],
-    ['count', flight ? 'Travellers' : 'Rooms'], ['notes', 'Notes'],
-  ];
-}
+/** Field labels, in the order they appear in the email. */
+export const TRAVEL_LABELS: [keyof TravelValues, string][] = [
+  ['fullName', 'Full name'], ['email', 'Email'], ['phone', 'Phone'], ['origin', 'Flying from'], ['destination', 'Destination'],
+  ['date1', 'Departure date'], ['date2', 'Return date'], ['count', 'Travellers'], ['notes', 'Notes'],
+];
 
 // ---------- transport partner (truck) registration ----------
 export const RELATIONS = [

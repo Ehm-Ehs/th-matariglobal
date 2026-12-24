@@ -53,19 +53,13 @@ export default function Footer() {
           </div>
         </div>
         <div className="ftr-bottom">
-          <p>© {new Date().getFullYear()} T.H. Matari Global Concept Limited. All rights reserved.</p>
+          <p>© {Math.max(2027, new Date().getFullYear())} T.H. Matari Global Concept Limited. All rights reserved.</p>
           <ul className="ftr-legal">
             <li>
               <Link to="/privacy">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
                 Privacy Policy
               </Link>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/thmatari.co" target="_blank" rel="noopener noreferrer" aria-label="Instagram @thmatari.co (opens in a new tab)">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>
-                @thmatari.co
-              </a>
             </li>
           </ul>
         </div>

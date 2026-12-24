@@ -1,10 +1,11 @@
 import { Link } from 'react-router';
+import LogoCarousel from '../components/LogoCarousel';
 
 const TEAM = [
   { name: 'Tasiu Zubairu', role: 'Managing Director', photo: '/images/team-tasiu-zubairu.webp' },
   { name: 'Saminu Hassan', role: 'Deputy Managing Director', photo: '/images/team-saminu-hassan.webp' },
   { name: 'Hamisu Zubairu', role: 'Director / Fleet Manager', photo: '/images/team-hamisu-zubairu.webp' },
-  { name: 'Oyindamola Omitogun', role: 'Chief Operations Officer / Head of HR', photo: '/images/team-oyindamola-omitogun.webp' },
+  { name: 'Oyindamola E. Omitogun, ACIPM', role: 'COO/HR', photo: '/images/team-oyindamola-omitogun.webp' },
   { name: 'Ummie Lawal', role: 'Accountant / Operations Manager', photo: '/images/team-ummie-lawal.webp' },
 ];
 
@@ -121,10 +122,10 @@ export default function About() {
               </div>
               <p className="muted">The people who lead Matari's operations, fleet coordination and client relationships.</p>
             </div>
-            <ul className="list-none m-0 p-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-5">
+            <ul className="list-none m-0 p-0 mx-auto w-full max-w-[760px] flex flex-wrap justify-center gap-x-5 gap-y-8">
               {TEAM.map((m) => (
-                <li key={m.name} className="flex flex-col gap-3.5">
-                  <img loading="lazy" decoding="async" src={m.photo} alt={`Portrait of ${m.name}`} width="600" height="750" className="block w-full h-auto aspect-[4/5] object-cover object-[center_top] rounded-[10px] bg-fog" />
+                <li key={m.name} className="w-full sm:w-[calc((100%_-_40px)_/_3)] flex flex-col items-center gap-3 text-center">
+                  <img loading="lazy" decoding="async" src={m.photo} alt={`Portrait of ${m.name}`} width="600" height="750" className="block w-full max-w-[220px] h-auto aspect-[4/5] object-cover object-[center_top] rounded-[10px] bg-fog" />
                   <div className="flex flex-col gap-1">
                     <span className="font-heading font-bold text-[17px] text-navy">{m.name}</span>
                     <span className="text-[14px] text-gold-ink font-semibold leading-[1.4]">{m.role}</span>
@@ -144,19 +145,7 @@ export default function About() {
               </div>
               <p className="muted">Companies and organisations with which Matari has established business partnerships and working relationships.</p>
             </div>
-            <ul className="list-none m-0 p-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 max-w-[840px]">
-
-                <li className="h-[180px] border border-line rounded-[12px] bg-white flex flex-col items-center justify-center gap-3.5 py-7 px-8 text-center">
-                  <img loading="lazy" decoding="async" src="/images/logo-sonnex-packaging.png" alt="Sonnex Packaging Nigeria logo" className="block max-w-full h-[52px] object-contain" />
-                  <span className="text-[13px] font-semibold text-ink-faint">Sonnex Packaging Nigeria</span>
-                </li>
-
-                <li className="h-[180px] border border-line rounded-[12px] bg-white flex flex-col items-center justify-center gap-3.5 py-7 px-8 text-center">
-                  <img loading="lazy" decoding="async" src="/images/logo-meyer.png" alt="Meyer Plc logo" className="block max-w-full h-[84px] object-contain" />
-                  <span className="text-[13px] font-semibold text-ink-faint">Meyer Plc</span>
-                </li>
-
-            </ul>
+            <LogoCarousel />
           </div>
         </section>
 

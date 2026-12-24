@@ -14,7 +14,7 @@
  */
 import {
   DOC_MAX_FILES, DOC_MAX_TOTAL, DOC_TYPES, docExt, PARTNER_DOCS, PARTNER_INITIAL, partnerSections, QUOTE_INITIAL, QUOTE_LABELS,
-  RELATIONS, TRAVEL_INITIAL, travelLabels, validatePartner, validateQuote, validateTravel,
+  RELATIONS, TRAVEL_INITIAL, TRAVEL_LABELS, validatePartner, validateQuote, validateTravel,
   type EnquiryResponse, type PartnerValues, type QuoteValues, type TravelValues,
 } from '../src/lib/enquiry.js';
 
@@ -131,12 +131,11 @@ export async function POST(request: Request): Promise<Response> {
     footer = `Reply to this email to answer ${v.fullName} directly.`;
   } else if (body.kind === 'travel') {
     const v: TravelValues = clean(TRAVEL_INITIAL, body.values);
-    if (v.bookingType !== 'hotel') v.bookingType = 'flight';
     const errors = validateTravel(v);
     if (Object.keys(errors).length) return json({ ok: false, error: 'Please check the highlighted fields.', errors }, 422);
-    title = `New travel enquiry (${v.bookingType})`;
-    subject = oneLine(`Travel enquiry ${fullRef}: ${v.bookingType} to ${v.destination}, ${v.fullName}`);
-    rows = travelLabels(v).map(([k, label]) => [label, k === 'bookingType' ? (v.bookingType === 'flight' ? 'Flight' : 'Hotel') : String(v[k])]);
+    title = 'New flight booking enquiry';
+    subject = oneLine(`Flight enquiry ${fullRef}: ${v.origin} to ${v.destination}, ${v.fullName}`);
+    rows = TRAVEL_LABELS.map(([k, label]) => [label, String(v[k])]);
     replyTo = v.email;
     footer = `Reply to this email to answer ${v.fullName} directly.`;
   } else if (body.kind === 'partner') {

@@ -12,14 +12,14 @@ npm run preview   # serve the production build
 ## Structure
 
 - `src/main.tsx`: entry point. Wraps the app in React Router's `BrowserRouter`.
-- `src/App.tsx`: layout and routes (`/`, `/about`, `/services`, `/how-we-work`, `/industries`, `/contact`, `/travel-enquiry`, `/privacy`, `/transport-partners`). On each navigation it sets the page title, scrolls to a `#section` if the URL has one, and moves focus to the new page heading. Unknown paths show `src/pages/NotFound.tsx`.
+- `src/App.tsx`: layout and routes (`/`, `/about`, `/services`, `/how-we-work`, `/industries`, `/contact`, `/travel-enquiry` (flights only), `/privacy`, `/transport-partners`). On each navigation it sets the page title, scrolls to a `#section` if the URL has one, and moves focus to the new page heading. Unknown paths show `src/pages/NotFound.tsx`.
 - `src/routes.ts`: paths, page titles and navigation items.
 - `src/pages/*`: one component per page.
 - `src/components/Header.tsx`: navigation with the mobile menu (Escape closes it).
 - `src/components/Footer.tsx`: footer and the floating WhatsApp button.
-- `src/components/LogoCarousel.tsx`: the "Companies we've worked with" slideshow on the home page (auto-advances, pauses on hover/focus, has a pause button, starts paused for reduced-motion users).
-- `src/data/clients.ts`: the client list used by both the home slideshow and the About page grid. Edit it in one place.
-- `src/components/forms/`: haulage quote form, travel enquiry form, truck registration form (`PartnerForm.tsx`) and shared form parts (error summary, success panel, honeypot).
+- `src/components/LogoCarousel.tsx`: the "Our Partners" slideshow on the Home and About pages (auto-advances, pauses on hover/focus, has a pause button, starts paused for reduced-motion users).
+- `src/data/partners.ts`: the partner logos shown in the "Our Partners" slideshow on the Home and About pages. Edit it in one place.
+- `src/components/forms/`: haulage quote form, flight enquiry form, truck registration form (`PartnerForm.tsx`) and shared form parts (error summary, success panel, honeypot).
 - `src/lib/enquiry.ts`: form fields and validation rules, shared by the forms and the email function.
 - `api/enquiry.ts`: Vercel Function that emails each enquiry to info@matariglobal.com (see **Enquiry emails** below).
 - `public/images/`: photos (WebP) and partner logos (PNG), served as-is at `/images/<name>`.
@@ -72,5 +72,3 @@ Optional variables: `ENQUIRY_TO` (another inbox) and `ENQUIRY_FROM` (another sen
 ## Still to do before launch
 
 - **Turn on enquiry emails**: follow the setup steps under **Enquiry emails** above.
-- **Client names are placeholders.** "Lorem Ipsum Ltd", "Dolor Sit Plc" and the rest in `src/data/clients.ts` need replacing with real, approved clients (add a `logo` to show their logo).
-- **Other placeholder text.** The Privacy Policy's effective date ("Lorem ipsum 2026") and `[approved response time]` in both form success messages.

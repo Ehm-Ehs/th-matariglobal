@@ -13,7 +13,7 @@ export default function TravelEnquiry() {
             <nav className="crumb" aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link to="/services">Our Services</Link> / <span aria-current="page">Travel Bookings</span></nav>
             <span className="eyebrow text-gold">Travel bookings</span>
             <h1 id="travelenquiry-pg-title" className="h1 text-white text-[52px] max-w-[760px]">Tell us where you need to go.</h1>
-            <p className="lead text-mist max-w-[660px]">Send your flight or hotel requirements and our team will follow up with options. This is an enquiry service: nothing is booked until our team confirms it with you.</p>
+            <p className="lead text-mist max-w-[660px]">Send your flight requirements and our team will follow up with options. This is an enquiry service: nothing is booked until our team confirms it with you.</p>
           </div>
         </section>
 
@@ -38,15 +38,15 @@ export default function TravelEnquiry() {
               <div className="card p-7 flex flex-col gap-2.5">
                 <h2 className="h3 text-[18px]">How travel enquiries work</h2>
                 <ol className="muted m-0 pl-5 grid gap-1.5">
-                  <li>You send your flight or hotel requirements.</li>
+                  <li>You send your flight requirements.</li>
                   <li>Our team checks options with our booking partners.</li>
                   <li>We contact you to confirm details before anything is booked.</li>
                 </ol>
               </div>
               <div className="card p-7 flex flex-col gap-2.5">
                 <h2 className="h3 text-[18px]">What we help with</h2>
-                <p className="muted">Domestic and international flight bookings, and hotel or accommodation reservations.</p>
-                <p className="hint">Matari is not an airline, hotel operator or direct booking platform.</p>
+                <p className="muted">Domestic and international flight bookings.</p>
+                <p className="hint">Matari is not an airline or direct booking platform.</p>
               </div>
             </aside>
           </div>

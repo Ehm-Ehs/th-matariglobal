@@ -189,8 +189,6 @@ export function EnquiryTabs({ current }: { current: 'contact' | 'travel-enquiry'
   );
 }
 
-/** How soon the team replies, shown on the thank-you screen. Replace with the approved wording, e.g. 'one working day'. */
-export const RESPONSE_TIME = '[approved response time]';
 
 /** The "I agree" checkbox, as a card that highlights when ticked or when it has an error. */
 export function ConsentBox({ prefix, checked, onChange, error, children }: { prefix: string; checked: boolean; onChange: (v: boolean) => void; error?: string; children: ReactNode }) {

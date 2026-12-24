@@ -70,9 +70,9 @@ export const SEO: Record<Route, PageSeo> = {
     crumb: 'Contact',
   },
   'travel-enquiry': {
-    title: 'Flight & Hotel Booking Assistance in Nigeria | T.H. Matari',
+    title: 'Flight Booking Assistance in Nigeria | T.H. Matari',
     description:
-      'Need help booking domestic or international flights and hotels? Send T.H. Matari a travel enquiry and our team will confirm options and prices with you.',
+      'Need help booking domestic or international flights? Send T.H. Matari a flight enquiry and our team will confirm options and prices with you.',
     priority: 0.6,
     changefreq: 'monthly',
     crumb: 'Travel Booking',
@@ -158,7 +158,7 @@ const SERVICES: [string, string][] = [
   ['Truck Sourcing and Coordination', 'Sourcing a suitable truck, from 3-ton box trucks to flatbed and heavy-duty trailers, for each load.'],
   ['Distribution Support', 'Transport support for businesses distributing goods to customers, depots and retailers.'],
   ['Cargo Handling and Delivery Coordination', 'Coordination of loading, dispatch and delivery follow-up until goods arrive.'],
-  ['Travel Booking Assistance', 'Help with domestic and international flight and hotel bookings.'],
+  ['Travel Booking Assistance', 'Help with domestic and international flight bookings.'],
 ];
 
 /** JSON-LD graph for a page, as a string for a <script type="application/ld+json"> tag. */
