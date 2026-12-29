@@ -109,7 +109,7 @@ export default function Privacy() {
         <strong className="font-heading">T.H. Matari Global Concept Limited</strong>
         <span>Email: <a href="mailto:info@matariglobal.com" className="text-navy font-semibold">info@matariglobal.com</a></span>
         <span>Phone: <a href="tel:+2349030005759" className="text-navy font-semibold">+234 903 000 5759</a></span>
-        <span>Address: Mile 12 International Market, Block 17, Kosofe, Lagos 100247 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mile+12+International+Market%2C+Lagos" target="_blank" rel="noopener noreferrer" className="text-gold-ink font-semibold">View on Google Maps</a></span>
+        <span>Address: Mile 12 International Market, Block 17, Kosofe, Lagos 100247 · <a href="https://maps.app.goo.gl/UiZ4fFivzRCj6naE6" target="_blank" rel="noopener noreferrer" className="text-gold-ink font-semibold">View on Google Maps</a></span>
       </div>
       <p className="muted">You also have the right to lodge a complaint with the Nigeria Data Protection Commission where applicable.</p>
     </section>

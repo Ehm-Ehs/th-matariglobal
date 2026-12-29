@@ -39,8 +39,7 @@ export default function Contact() {
                 <h2 className="h3 text-[18px]">Office</h2>
                 <p className="flex gap-2.5 items-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D5F24" strokeWidth="1.8" className="flex-none mt-[3px]" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span>Mile 12 International Market, Block 17, Kosofe, Lagos 100247</span></p>
                 <p className="muted flex gap-2.5 items-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D5F24" strokeWidth="1.8" strokeLinecap="round" className="flex-none mt-[3px]" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Monday – Friday: 8:00am – 5:00pm<br />Saturday: 9:00am – 1:00pm</span></p>
-                <iframe className="map-embed block w-full h-[220px] border-0 rounded-[8px] bg-fog" title="Map showing the office location" src="https://www.google.com/maps?q=Mile%2012%20International%20Market%2C%20Lagos&amp;z=16&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
-                <a className="link" href="https://www.google.com/maps/search/?api=1&amp;query=Mile+12+International+Market%2C+Lagos" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
+                <iframe className="map-embed block w-full h-[220px] border-0 rounded-[8px] bg-fog" title="Map showing the office location" src="https://www.google.com/maps?q=T.H.%20MATARI%20GLOBAL%20CONCEPT%20LIMITED&amp;ll=6.6089497,3.3925337&amp;z=17&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
               </div>
               <div className="card p-7 flex flex-col gap-2.5">
                 <h2 className="h3 text-[18px]">What happens next</h2>

@@ -18,14 +18,19 @@ const SERVICES = [
 const TRUCKS = [
   '3-ton J5 box truck',
   '5-ton box truck',
+  '5 ton open/sergent body (Canter) Truck',
   '10-ton box truck',
   '10-ton open / sergent body',
+  '15 ton box truck',
   '15-ton open / sergent body',
+  '20 ton box truck',
   '20-ton open / sergent body',
   '30-ton open body trailer',
+  '30 tons flatbed',
   '45-ton flatbed trailer',
+  '45 ton longhaul trailer (Dangote truck)',
   '60-ton heavy-duty trailer',
-  'Other (describe below)',
+  'Lowbed',
 ];
 
 
@@ -109,10 +114,21 @@ export default function QuoteForm() {
             </Field>
             <Field prefix={P} name="truck" label="Truck type / capacity" hint="Coordinated through our transport partners, subject to availability.">
               {(p) => (
-                <select {...p} name="truck" value={v.truck} onChange={(e) => set('truck', e.target.value)}>
-                  <option value="">Not sure — please advise</option>
-                  {TRUCKS.map((t) => <option key={t}>{t}</option>)}
-                </select>
+                <>
+                  <input
+                    {...p}
+                    name="truck"
+                    type="search"
+                    list={`${P}truck-options`}
+                    autoComplete="off"
+                    placeholder="Search trucks, or leave blank if not sure"
+                    value={v.truck}
+                    onChange={(e) => set('truck', e.target.value)}
+                  />
+                  <datalist id={`${P}truck-options`}>
+                    {TRUCKS.map((t) => <option key={t} value={t} />)}
+                  </datalist>
+                </>
               )}
             </Field>
           </div>
